@@ -3,6 +3,7 @@
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:math="http://www.w3.org/2005/xpath-functions/math"
     xmlns:xd="http://www.oxygenxml.com/ns/doc/xsl"
+    xmlns:hcmc="http://hcmc.uvic.ca/ns"
     exclude-result-prefixes="#all"
     xpath-default-namespace="http://www.w3.org/1999/xhtml"
     xmlns="http://www.w3.org/1999/xhtml"
@@ -73,17 +74,32 @@
         <xd:desc>The latest git revision.</xd:desc>
     </xd:doc>
     <xsl:param name="gitRev" as="xs:string" select="normalize-space(unparsed-text($projDir || 'GITREV'))"/>
+    <xd:doc>
+        <xd:desc>Location of the translations kept in separate files.</xd:desc>
+    </xd:doc>
+    <xsl:param name="i18nDir" as="xs:string" select="concat($projDir, 'i18n/')"/>
+    <xd:doc>
+        <xd:desc>Languages whose translations are kept under i18n/.</xd:desc>
+    </xd:doc>
+    <xsl:param name="i18nLangs" as="xs:string*" select="('ja')"/>
+    <xd:doc>
+        <xd:desc>All site languages, in the order shown in the language switcher.</xd:desc>
+    </xd:doc>
+    <xsl:variable name="siteLangs" as="xs:string*" select="('en', 'fr', $i18nLangs)"/>
     
     <xd:doc>
         <xd:desc>Root template kicks off everything.</xd:desc>
     </xd:doc>
     <xsl:template match="/">
         <xsl:message expand-text="yes">Processing {count($contentDocs)} content pages...</xsl:message>
+        <xsl:variable name="i18nTemplate" as="document-node()"
+            select="hcmc:addTranslations($mainTemplate, '_template')"/>
         <xsl:for-each select="$contentDocs">
-            <xsl:variable name="currDoc" as="document-node()" select="."/>
-            <xsl:variable name="currDocId" as="xs:string" select="xs:string($currDoc/body/@id)"/>
+            <xsl:variable name="currDocId" as="xs:string" select="xs:string(body/@id)"/>
+            <xsl:variable name="currDoc" as="document-node()"
+                select="hcmc:addTranslations(., $currDocId)"/>
             <xsl:message expand-text="yes">Processing {$currDocId}...</xsl:message>
-            <xsl:apply-templates select="$mainTemplate/html">
+            <xsl:apply-templates select="$i18nTemplate/html">
                 <xsl:with-param name="currDoc" as="document-node()" select="$currDoc" tunnel="yes"/>
                 <xsl:with-param name="currDocId" as="xs:string" select="$currDocId" tunnel="yes"/>
             </xsl:apply-templates>
@@ -162,16 +178,101 @@
     </xsl:template>
     
     
-    <!-- *********** LANG TEMPLATES *********************** -->   
+    <!-- *********** LANG TEMPLATES *********************** -->
     <xd:doc>
-        <xd:desc>If there's no French content, don't bother with the 
-        language switcher.</xd:desc>
+        <xd:desc>The language switcher offers only the languages actually
+        present in the page content. If there is only English, don't bother
+        with the language switcher.</xd:desc>
     </xd:doc>
     <xsl:template match="aside">
         <xsl:param name="currDoc" as="document-node()" tunnel="yes"/>
-        <xsl:if test="$currDoc//main/descendant::*[@lang='fr']">
-            <xsl:next-match/>
+        <xsl:variable name="pageLangs" as="xs:string*"
+            select="$siteLangs[. = $currDoc//main/descendant::*/@lang]"/>
+        <xsl:if test="count($pageLangs) gt 1">
+            <xsl:copy>
+                <xsl:apply-templates select="@*"/>
+                <xsl:for-each select="$pageLangs">
+                    <span><input type="radio" name="viewLang" id="{.}" value="{.}"/><label for="{.}"><xsl:value-of select="."/></label></span>
+                </xsl:for-each>
+            </xsl:copy>
         </xsl:if>
+    </xsl:template>
+
+    <!-- *********** TRANSLATION TEMPLATES *********************** -->
+
+    <xd:doc>
+        <xd:desc>Adds the translations kept in separate files under i18n/
+            (i18n/[lang]/[page id].xml) to a page or to the site template.
+            Each English element (lang="en") whose normalized text matches the
+            src of a translation unit gets a sibling copy with lang="[lang]"
+            holding the translated content. Elements with no text (e.g. images
+            only) are copied unchanged. Mismatches are reported, so that a change
+            to the English text shows up as a translation needing an update.</xd:desc>
+        <xd:param name="doc">The page or template.</xd:param>
+        <xd:param name="pageId">The page id, or '_template' for the template.</xd:param>
+    </xd:doc>
+    <xsl:function name="hcmc:addTranslations" as="document-node()">
+        <xsl:param name="doc" as="document-node()"/>
+        <xsl:param name="pageId" as="xs:string"/>
+        <xsl:variable name="tFiles" as="document-node()*"
+            select="for $l in $i18nLangs, $f in ($i18nDir || $l || '/' || $pageId || '.xml')
+                    return (if (doc-available($f)) then doc($f) else ())"/>
+        <xsl:choose>
+            <xsl:when test="empty($tFiles)">
+                <xsl:sequence select="$doc"/>
+            </xsl:when>
+            <xsl:otherwise>
+                <xsl:for-each select="$tFiles">
+                    <xsl:variable name="tFile" select="."/>
+                    <xsl:variable name="enKeys" as="xs:string*"
+                        select="$doc//body//*[@lang='en'] ! hcmc:i18nKey(.)"/>
+                    <xsl:for-each select="$tFile//unit[not(hcmc:i18nKey(src) = $enKeys)]">
+                        <xsl:message expand-text="yes">[i18n {$tFile/translations/@lang}] {$pageId}: this translation no longer matches any English text, please update it: "{hcmc:i18nKey(src)}"</xsl:message>
+                    </xsl:for-each>
+                    <xsl:for-each select="$doc//body//*[@lang='en'][hcmc:i18nKey(.) != ''][not(hcmc:i18nKey(.) = $tFile//unit/src ! hcmc:i18nKey(.))]">
+                        <xsl:message expand-text="yes">[i18n {$tFile/translations/@lang}] {$pageId}: not yet translated (English is shown instead): "{hcmc:i18nKey(.)}"</xsl:message>
+                    </xsl:for-each>
+                </xsl:for-each>
+                <xsl:document>
+                    <xsl:apply-templates select="$doc/node()" mode="i18n">
+                        <xsl:with-param name="tFiles" as="document-node()*" select="$tFiles" tunnel="yes"/>
+                    </xsl:apply-templates>
+                </xsl:document>
+            </xsl:otherwise>
+        </xsl:choose>
+    </xsl:function>
+
+    <xd:doc>
+        <xd:desc>The key used to match an English element with a translation
+        unit: its text, with all whitespace (including non-breaking spaces)
+        collapsed.</xd:desc>
+        <xd:param name="el">The English element or the unit's src.</xd:param>
+    </xd:doc>
+    <xsl:function name="hcmc:i18nKey" as="xs:string">
+        <xsl:param name="el" as="node()"/>
+        <xsl:sequence select="normalize-space(replace(string($el), '\p{Zs}', ' '))"/>
+    </xsl:function>
+
+    <xsl:mode name="i18n" on-no-match="shallow-copy"/>
+
+    <xd:doc>
+        <xd:desc>An English element: copy it, then add one translated copy
+        per translation file. Untranslated text falls back to English.</xd:desc>
+        <xd:param name="tFiles">The translation files for this page.</xd:param>
+    </xd:doc>
+    <xsl:template match="body//*[@lang='en']" mode="i18n">
+        <xsl:param name="tFiles" as="document-node()*" tunnel="yes"/>
+        <xsl:variable name="en" select="."/>
+        <xsl:variable name="key" as="xs:string" select="hcmc:i18nKey(.)"/>
+        <xsl:copy-of select="."/>
+        <xsl:for-each select="$tFiles">
+            <xsl:variable name="unit" select="(.//unit[hcmc:i18nKey(src) = $key])[1]"/>
+            <xsl:element name="{local-name($en)}" namespace="{namespace-uri($en)}">
+                <xsl:copy-of select="$en/@*[not(local-name() = 'lang')]"/>
+                <xsl:attribute name="lang" select="translations/@lang"/>
+                <xsl:sequence select="if ($unit) then $unit/tgt/node() else $en/node()"/>
+            </xsl:element>
+        </xsl:for-each>
     </xsl:template>
     
     <!-- *********** MAIN TEMPLATES *********************** -->

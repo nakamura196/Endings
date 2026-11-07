@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Japanese translation of pages/principles.xml.
+
+  Each <unit> pairs an English source element (<src>) with its Japanese
+  translation (<tgt>). At build time, xsl/build_html.xsl looks for the
+  element in pages/principles.xml with lang="en" whose normalized text
+  matches <src>, and inserts a copy of it with lang="ja" containing <tgt>.
+  If the English text changes, the unit no longer matches and the build
+  reports it as needing an update.
+-->
+<translations xmlns="http://www.w3.org/1999/xhtml" page="principles" lang="ja">
+
+  <unit>
+    <src>Principles</src>
+    <tgt>原則</tgt>
+  </unit>
+
+  <unit>
+    <src>Endings Principles for Digital Longevity<br/> Version 2.2.1, 2023-03-03</src>
+    <tgt>デジタル資源の長期的な持続のための Endings 原則<br/>
+      第 2.2.1 版、2023-03-03</tgt>
+  </unit>
+
+  <unit>
+    <src>We divide digital projects into five primary components:</src>
+    <tgt>Endings では、デジタル・プロジェクトを次の 5 つの主要な構成要素に分けて考える。</tgt>
+  </unit>
+
+  <unit>
+    <src><a href="principles.html#data">Data</a></src>
+    <tgt><a href="principles.html#data">データ</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="principles.html#documentation">Documentation</a></src>
+    <tgt><a href="principles.html#documentation">ドキュメント</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="principles.html#processing">Processing</a></src>
+    <tgt><a href="principles.html#processing">処理</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="principles.html#products">Products</a></src>
+    <tgt><a href="principles.html#products">成果物</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="principles.html#release-management">Release management</a></src>
+    <tgt><a href="principles.html#release-management">リリース管理</a></tgt>
+  </unit>
+
+  <!-- 1 Data -->
+  <unit>
+    <src>1 Data</src>
+    <tgt>1 データ</tgt>
+  </unit>
+  <unit>
+    <src>Data is the expression of the source information, knowledge, and expertise of our
+      researchers. The following principles apply to data:</src>
+    <tgt>データとは、研究者が持つ典拠となる情報・知識・専門的知見を表現したものである。データには次の原則を適用する。</tgt>
+  </unit>
+  <unit>
+    <src>1.1 Data is stored only in formats that conform to open standards and that are amenable
+      to processing (TEI XML, GML, ODF, TXT).</src>
+    <tgt>1.1 データは、オープンな標準に準拠し、かつ機械処理に適した形式（TEI XML、GML、ODF、TXT）でのみ保存する。</tgt>
+  </unit>
+  <unit>
+    <src>1.2 Data is subject to version control (Subversion, Git).</src>
+    <tgt>1.2 データはバージョン管理（Subversion、Git）の対象とする。</tgt>
+  </unit>
+  <unit>
+    <src>1.3 Data is continually subject to validation and diagnostic analysis.</src>
+    <tgt>1.3 データには、検証（バリデーション）と診断的な分析を継続的に行う。</tgt>
+  </unit>
+
+  <!-- 2 Documentation -->
+  <unit>
+    <src>2 Documentation</src>
+    <tgt>2 ドキュメント</tgt>
+  </unit>
+  <unit>
+    <src>2.1 Data models, including field names, descriptions, and controlled values, should
+      be clearly documented in a static document that is maintained with the data and forms
+      part of the products.</src>
+    <tgt>2.1 データモデル（項目名、その説明、統制語彙を含む）は、静的な文書に明確に記述する。この文書はデータとともに維持管理し、成果物の一部とする。</tgt>
+  </unit>
+  <unit>
+    <src>2.2 All rights and intellectual property issues should be clearly documented. Where
+      possible the Data and Products should be released under open licenses (Creative Commons,
+      GNU, BSD, MPL).</src>
+    <tgt>2.2 権利と知的財産に関わる事項は、すべて明確に記述する。可能な限り、データと成果物はオープンなライセンス（Creative Commons、GNU、BSD、MPL）で公開する。</tgt>
+  </unit>
+
+  <!-- 3 Processing -->
+  <unit>
+    <src>3 Processing</src>
+    <tgt>3 処理</tgt>
+  </unit>
+  <unit>
+    <src>Processing code is written and maintained by the project technical staff, and is also
+      subject to version control. Processing code provides all the following functions:</src>
+    <tgt>処理のためのコードは、プロジェクトの技術スタッフが作成・保守し、これもバージョン管理の対象とする。処理のコードは、次の機能をすべて備える。</tgt>
+  </unit>
+  <unit>
+    <src>3.1 Relentless validation: all processing includes validation/linting of all inputs
+      and outputs and all validation errors should exit the process and prevent further execution
+      until the errors are resolved.</src>
+    <tgt>3.1 徹底した検証：すべての処理は、あらゆる入力と出力の検証・構文検査（リント）を含む。検証で誤りが見つかった場合は処理を中断し、誤りが解消されるまで先に進めないようにする。</tgt>
+  </unit>
+  <unit>
+    <src>3.2 Continuous integration: any change to the source data requires an entire rebuild
+      of the site (triggered automatically where possible).</src>
+    <tgt>3.2 継続的インテグレーション：元データに変更があれば、サイト全体を作り直す（可能な限り自動で起動する）。</tgt>
+  </unit>
+  <unit>
+    <src>3.3 Code is contingent: while code is not expected to have significant longevity,
+      wherever possible, all code should follow Endings principles for data and products.</src>
+    <tgt>3.3 コードは一時的なものである：コード自体が長く残ることは期待しないが、可能な限り、すべてのコードはデータと成果物に関する Endings 原則に従う。</tgt>
+  </unit>
+
+  <!-- 4 Products -->
+  <unit>
+    <src>4 Products</src>
+    <tgt>4 成果物</tgt>
+  </unit>
+  <unit>
+    <src>Products are the project outputs intended for end-users, typically in the form of
+      websites or print documents. The following principles apply to products intended for the web:</src>
+    <tgt>成果物とは、エンドユーザーに向けたプロジェクトの出力であり、典型的にはウェブサイトや印刷物の形をとる。ウェブ向けの成果物には次の原則を適用する。</tgt>
+  </unit>
+  <unit>
+    <src>4.1 No dependence on server-side software: build a static website with no databases,
+      no PHP, no Python.</src>
+    <tgt>4.1 サーバー側のソフトウェアに依存しない：データベースも PHP も Python も使わない、静的なウェブサイトを構築する。</tgt>
+  </unit>
+  <unit>
+    <src>4.2 No boutique or fashionable technologies: use only standards with support across
+      all platforms, whose long-term viability is assured. Our choices are HTML5, JavaScript,
+      and CSS.</src>
+    <tgt>4.2 特殊な技術や流行の技術を使わない：あらゆるプラットフォームで対応され、長期的な存続が確実な標準だけを使う。Endings が選ぶのは HTML5、JavaScript、CSS である。</tgt>
+  </unit>
+  <unit>
+    <src>4.3 No dependence on external libraries or services: no JQuery, no AngularJS, no Bootstrap,
+      no Google Search.</src>
+    <tgt>4.3 外部のライブラリやサービスに依存しない：jQuery、AngularJS、Bootstrap、Google 検索は使わない。</tgt>
+  </unit>
+  <unit>
+    <src>4.4 No query strings: every entity in the site has a unique page with a simple URL
+      that will function on any domain or IP address.</src>
+    <tgt>4.4 クエリ文字列を使わない：サイト内のすべての実体（エンティティ）は、それぞれ固有のページを持つ。そのページの URL は単純で、どのドメインや IP アドレスの下でも機能するものとする。</tgt>
+  </unit>
+  <unit>
+    <src>4.5 Inclusion of data: every site should include a documented copy of the source data,
+      so that users of the site can repurpose the work easily.</src>
+    <tgt>4.5 データを同梱する：すべてのサイトに、説明を付けた元データの複製を含める。サイトの利用者が成果を容易に再利用できるようにするためである。</tgt>
+  </unit>
+  <unit>
+    <src>4.6 Massive redundancy: every page contains all the components it needs, so that it
+      will function without the rest of the site if necessary, even though doing so means
+      duplicating information across the site.</src>
+    <tgt>4.6 大幅な冗長性：すべてのページは、必要な構成要素をすべて自ら含む。必要とあらば、サイトの他の部分が無くても機能するようにするためである。そのためにサイト全体で情報が重複することになっても構わない。</tgt>
+  </unit>
+  <unit>
+    <src>4.7 Graceful failure: every page should still function effectively even in the absence
+      of JavaScript or CSS support.</src>
+    <tgt>4.7 穏やかな縮退：JavaScript や CSS が使えない環境でも、すべてのページが有効に機能するようにする。</tgt>
+  </unit>
+  <unit>
+    <src>These principles are tempered by the following concessions:</src>
+    <tgt>ただし、これらの原則は次の譲歩によって緩和される。</tgt>
+  </unit>
+  <unit>
+    <src>4.8 Once a fully-working static site is achieved, it may be enhanced by the use of
+      other services such as a server-side indexing tool (Solr, eXist) to support searching
+      and similar functionality.</src>
+    <tgt>4.8 完全に機能する静的サイトが出来上がった後であれば、検索などの機能のために、サーバー側の索引作成ツール（Solr、eXist）などの他のサービスを使って機能を拡張してもよい。</tgt>
+  </unit>
+  <unit>
+    <src>4.9 The use of an external library may be necessary to support a specific function
+      that is too complex to be coded locally (such as mapping or cryptography). Any such
+      libraries must be open-source and widely-used, and must not themselves have dependencies.</src>
+    <tgt>4.9 自前で実装するには複雑すぎる特定の機能（地図表示や暗号処理など）のために、外部のライブラリが必要になることがある。そうしたライブラリは、オープンソースで広く使われているものでなければならず、それ自体が他に依存していてはならない。</tgt>
+  </unit>
+
+  <!-- 5 Release Management -->
+  <unit>
+    <src>5 Release Management</src>
+    <tgt>5 リリース管理</tgt>
+  </unit>
+  <unit>
+    <src>Release management handles the public release of products. These principles apply
+      to release management:</src>
+    <tgt>リリース管理は、成果物の公開を扱う。リリース管理には次の原則を適用する。</tgt>
+  </unit>
+  <unit>
+    <src>5.1 Releases should be periodical and carefully planned. The “rolling release” model
+      should be avoided.</src>
+    <tgt>5.1 リリースは定期的に、慎重に計画して行う。「ローリング・リリース」（随時に更新を出し続ける方式）は避ける。</tgt>
+  </unit>
+  <unit>
+    <src>5.2 A release should only be made when the entire product set is coherent, consistent,
+      and complete (passing all validation and diagnostic tests).</src>
+    <tgt>5.2 リリースは、成果物の全体が首尾一貫し、整合が取れ、完全である（すべての検証と診断のテストに合格している）場合にのみ行う。</tgt>
+  </unit>
+  <unit>
+    <src>5.3 Like editions of print works, each release of a web resource should be clearly
+      identified on every page by its build date and some kind of version number.</src>
+    <tgt>5.3 印刷物の版と同じように、ウェブ資源の各リリースは、すべてのページにビルドの日付と何らかの版番号を示して、明確に識別できるようにする。</tgt>
+  </unit>
+  <unit>
+    <src>5.4 Web resources should include detailed instructions for citation, so that end-users
+      can unambiguously cite a specific page from a specific edition.</src>
+    <tgt>5.4 ウェブ資源には、引用の仕方を詳しく示す。エンドユーザーが、特定の版の特定のページを曖昧さなく引用できるようにするためである。</tgt>
+  </unit>
+  <unit>
+    <src>5.5 URLs for individual resources within a digital publication should persist across
+      editions. Any moved, retired, or deleted resources no longer available at a previously
+      accessible URL should be redirected appropriately.</src>
+    <tgt>5.5 デジタル出版物の中の個々の資源の URL は、版をまたいで維持する。移動・廃止・削除によって、以前の URL では参照できなくなった資源は、適切に転送する。</tgt>
+  </unit>
+
+</translations>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Japanese translation of the shared site template
+  (site_templates/html_template.html): the main menu and the footer.
+  See i18n/README.md for how these files are used.
+-->
+<translations xmlns="http://www.w3.org/1999/xhtml" page="_template" lang="ja">
+
+  <!-- Main menu -->
+  <unit>
+    <src><a href="about.html">About</a></src>
+    <tgt><a href="about.html">概要</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="principles.html">Principles</a></src>
+    <tgt><a href="principles.html">原則</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="accomplishments.html">Outcomes</a></src>
+    <tgt><a href="accomplishments.html">成果</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="symposium.html">Symposium</a></src>
+    <tgt><a href="symposium.html">シンポジウム</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="projects.html">Projects</a></src>
+    <tgt><a href="projects.html">プロジェクト</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="people.html">People</a></src>
+    <tgt><a href="people.html">メンバー</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="resources.html">Resources</a></src>
+    <tgt><a href="resources.html">資料</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="news.html">News</a></src>
+    <tgt><a href="news.html">お知らせ</a></tgt>
+  </unit>
+  <unit>
+    <src><a href="contact.html">Contact</a></src>
+    <tgt><a href="contact.html">連絡先</a></tgt>
+  </unit>
+
+  <!-- Footer -->
+  <unit>
+    <src>The Endings Project Team • <span class="build-date"/> • <a href="index.html">endings.uvic.ca</a></src>
+    <tgt>Endings プロジェクト・チーム
+      •
+      <span class="build-date"><!-- Build date will be inserted here. --></span>
+      •
+      <a href="index.html">endings.uvic.ca</a></tgt>
+  </unit>
+  <unit>
+    <src>Theme based on <a href="https://deanattali.com/beautiful-jekyll/">beautiful-jekyll</a></src>
+    <tgt><a href="https://deanattali.com/beautiful-jekyll/">beautiful-jekyll</a> をもとにしたテーマ</tgt>
+  </unit>
+
+</translations>

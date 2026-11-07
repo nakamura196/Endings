@@ -43,16 +43,18 @@ function getViewFromStorage() {
   * @description This is passed a view value. If that value is one 
   *              of basic|intermediate|full, then  it uses the value to 
   *              configure a class in the document.body classList.
-  * @param {String} view A string that should be equal to 'en' or 'fr'. 
+  * @param {String} view A language code offered by the language switcher
+  *              (e.g. 'en', 'fr' or 'ja'). 
   */
 function changeView(view) {
     console.log(view);
     //Is it a suitable value?
-    if ((view.match(/^((en)|(fr))$/)) && (document.querySelectorAll('main *[lang="' + view + '"]').length > 0)) {
-    console.log(document.querySelectorAll('main *[lang="' + view + '"]').length);
+    //The languages offered on this page are those in the switcher.
+    let langs = [...document.querySelectorAll('input[name="viewLang"]')].map((r) => r.value);
+    if ((langs.includes(view)) && (document.querySelectorAll('main *[lang="' + view + '"]').length > 0)) {
         //Is the page already set to this?
         if (!(document.body.classList.contains(view))) {
-            document.body.classList.remove('en', 'fr');
+            document.body.classList.remove(...langs);
             document.body.classList.add(view);
             localStorage.setItem('endingsView', view);
         }
